@@ -5,12 +5,13 @@ PROGRAM_NAME="zoraxy"
 PROGRAM_CMD="/root/zoraxy/zoraxy"
 WORK_DIR="/root/zoraxy"
 PROGRAM_ARGS="$(cat /usr/local/etc/zoraxy.conf)"
+PID_FILE="/var/run/zoraxy.pid"
 
 # Function to start the program
 start() {
     # Check if a PID file exists
     if [ -f /var/run/zoraxy.pid ]; then
-        echo "$PROGRAM_NAME is already running. Delete /var/run/zoraxy.pid if this is an error."
+        echo "$PROGRAM_NAME is already running. Delete $PID_FILE if this is an error."
         exit 1
     fi
 
@@ -26,7 +27,7 @@ start() {
     # Check if the program is running
     if ps -p $PROGRAM_PID >/dev/null; then
         echo "$PROGRAM_NAME started with PID $PROGRAM_PID."
-        echo "$PROGRAM_PID" >/var/run/zoraxy.pid
+        echo "$PROGRAM_PID" >$PID_FILE
         exit 0
     else
         echo "Failed to start $PROGRAM_NAME."
@@ -36,17 +37,15 @@ start() {
 
 # Function to stop the program
 stop() {
-    PROGRAM_PID=$(cat /var/run/zoraxy.pid)
-
     # Check if a PID file exists
-    if [ ! -f /var/run/zoraxy.pid ]; then
+    if [ ! -f $PID_FILE ]; then
         echo "$PROGRAM_NAME is not running."
         # pkill -f $PROGRAM_NAME
         exit 1
     fi
 
     # Use pkill to kill the program by name
-    kill $PROGRAM_PID
+    kill $(cat $PID_FILE)
 
     # Check if kill was successful
     if [ $? -eq 0 ]; then
@@ -67,7 +66,20 @@ restart() {
     start
 }
 
+status() {
+    # Check if the program is running
+    if [ -f $PID_FILE ]; then
+        echo "Zoraxy is running as pid $(cat /var/run/zoraxy.pid)"
+        exit 0
+    else
+        echo "Zoraxy is not running."
+        exit 1
+    fi
+}
+
 update_geoip() {
+    cd $WORK_DIR
+
     $PROGRAM_CMD -update_geoip
     if [ $? -eq 0 ]; then
         echo "GeoIP database updated successfully."
@@ -87,8 +99,14 @@ stop)
 restart)
     restart
     ;;
+status)
+    status
+    ;;
+update_geoip)
+    update_geoip
+    ;;
 *)
-    echo "Usage: $0 {start|stop|restart}"
+    echo "Usage: $0 {start|stop|restart|status|update_geoip}"
     exit 1
     ;;
 esac

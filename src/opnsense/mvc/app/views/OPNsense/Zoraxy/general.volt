@@ -14,6 +14,11 @@
         <button class="btn btn-primary" id="saveAct" type="button">
           <b>{{ lang._("Save") }}</b> <i id="saveAct_progress"></i>
         </button>
+
+        <button class="btn btn-secondary" id="updateAct" type="button">
+          <b>{{ lang._("Update GeoIP Data") }}</b>
+          <i id="updateAct_progress"></i>
+        </button>
       </div>
     </div>
   </div>
@@ -43,6 +48,17 @@
               $("#saveAct_progress").removeClass("fa fa-spinner fa-pulse");
             })
           );
+        })
+      );
+    });
+
+    $("#updateAct").click(function () {
+      $("#updateAct_progress").addClass("fa fa-spinner fa-pulse");
+      ajaxCall(
+        (url = "/api/zoraxy/service/update_geoip"),
+        (formid = "frm_general_settings"),
+        (callback_ok = function () {
+          $("#updateAct_progress").removeClass("fa fa-spinner fa-pulse");
         })
       );
     });

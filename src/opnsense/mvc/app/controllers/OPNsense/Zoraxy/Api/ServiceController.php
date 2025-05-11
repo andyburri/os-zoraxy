@@ -3,6 +3,7 @@
 namespace OPNsense\Zoraxy\Api;
 
 use OPNsense\Base\ApiMutableServiceControllerBase;
+use OPNsense\Core\Backend;
 use OPNsense\Zoraxy\General;
 
 /**
@@ -15,4 +16,15 @@ class ServiceController extends ApiMutableServiceControllerBase
     protected static $internalServiceTemplate = 'OPNsense/Zoraxy';
     protected static $internalServiceEnabled = 'enabled';
     protected static $internalServiceName = 'zoraxy';
+
+    /**
+     * update geoip database
+     * @return array
+     */
+    public function updateGeoipAction()
+    {
+        $backend = new Backend();
+        $response = $backend->configdRun("zoraxy update_geoip");
+        return $response;
+    }
 }

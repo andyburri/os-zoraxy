@@ -13,6 +13,9 @@ install() {
 
     scp -r src/opnsense/service/templates/OPNsense/Zoraxy root@${OPNSENSE_IP}:/usr/local/opnsense/service/templates/OPNsense/
     scp src/etc/inc/plugins.inc.d/zoraxy.inc root@${OPNSENSE_IP}:/usr/local/etc/inc/plugins.inc.d/zoraxy.inc
+
+    chmod +x Zoraxy.sh
+    scp Zoraxy.sh root@${OPNSENSE_IP}:/root/zoraxy/
 }
 
 uninstall() {

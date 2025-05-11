@@ -22,7 +22,7 @@ function zoraxy_services()
             'stop' => array('zoraxy stop'),
         ),
         'name' => 'zoraxy',
-        'pid' => '/var/run/zoraxy/zoraxy.pid'
+        'pid' => '/var/run/zoraxy.pid'
     );
 
     return $services;
