@@ -12,7 +12,7 @@ start() {
     # Check if a PID file exists
     if [ -f /var/run/zoraxy.pid ]; then
         echo "$PROGRAM_NAME is already running. Delete $PID_FILE if this is an error."
-        exit 1
+        return 1
     fi
 
     cd $WORK_DIR
@@ -28,10 +28,10 @@ start() {
     if ps -p $PROGRAM_PID >/dev/null; then
         echo "$PROGRAM_NAME started with PID $PROGRAM_PID."
         echo "$PROGRAM_PID" >$PID_FILE
-        exit 0
+        return 0
     else
         echo "Failed to start $PROGRAM_NAME."
-        exit 1
+        return 1
     fi
 }
 
@@ -41,7 +41,7 @@ stop() {
     if [ ! -f $PID_FILE ]; then
         echo "$PROGRAM_NAME is not running."
         # pkill -f $PROGRAM_NAME
-        exit 1
+        return 1
     fi
 
     # Use pkill to kill the program by name
@@ -51,10 +51,10 @@ stop() {
     if [ $? -eq 0 ]; then
         echo "$PROGRAM_NAME stopped."
         rm /var/run/zoraxy.pid
-        exit 0
+        return 0
     else
         echo "Failed to stop $PROGRAM_NAME."
-        exit 1
+        return 1
     fi
 }
 
@@ -62,18 +62,22 @@ stop() {
 restart() {
     # Stop the program first
     stop
+
     # Then start the program again
     start
+
+    sleep 2
+    return 0
 }
 
 status() {
     # Check if the program is running
     if [ -f $PID_FILE ]; then
         echo "Zoraxy is running as pid $(cat /var/run/zoraxy.pid)"
-        exit 0
+        return 0
     else
         echo "Zoraxy is not running."
-        exit 1
+        return 1
     fi
 }
 
@@ -83,8 +87,10 @@ update_geoip() {
     $PROGRAM_CMD -update_geoip
     if [ $? -eq 0 ]; then
         echo "GeoIP database updated successfully."
+        return 0
     else
         echo "Failed to update GeoIP database."
+        return 1
     fi
 }
 
@@ -92,18 +98,23 @@ update_geoip() {
 case "$1" in
 start)
     start
+    exit $?
     ;;
 stop)
     stop
+    exit $?
     ;;
 restart)
     restart
+    exit $?
     ;;
 status)
     status
+    exit $?
     ;;
 update_geoip)
     update_geoip
+    exit $?
     ;;
 *)
     echo "Usage: $0 {start|stop|restart|status|update_geoip}"
