@@ -1,0 +1,14 @@
+<form>
+    <field>
+        <id>general.enabled</id>
+        <label>Enable Zoraxy</label>
+        <type>checkbox</type>
+        <help>This activates Zoraxy.</help>
+    </field>
+    <field>
+        <id>general.port</id>
+        <label>HTTP Port</label>
+        <type>text</type>
+        <help>Address this service listens on. Defaults to 0.0.0.0:8000</help>
+    </field>
+</form>

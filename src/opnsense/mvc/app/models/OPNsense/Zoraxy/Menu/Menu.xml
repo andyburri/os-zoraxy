@@ -1,0 +1,5 @@
+<menu>
+    <Services>
+        <Zoraxy cssClass="fa fa-exchange fa-fw" url="/ui/zoraxy/general/" />
+    </Services>
+</menu>

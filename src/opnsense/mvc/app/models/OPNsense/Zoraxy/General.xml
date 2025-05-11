@@ -1,0 +1,17 @@
+<model>
+    <mount>//OPNsense/zoraxy/general</mount>
+    <description>
+        Zoraxy Plugin for OPNsense
+    </description>
+    <items>
+        <!-- fields -->
+        <enabled type="BooleanField">
+            <default>0</default>
+            <Required>Y</Required>
+        </enabled>
+        <port type="IPPortField">
+            <Required>N</Required>
+            <default>0.0.0.0:8000</default>
+        </port>
+    </items>
+</model>

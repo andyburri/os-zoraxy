@@ -1,0 +1,9 @@
+<acl>
+    <page-zoraxy-config>
+        <name>Services: zoraxy</name>
+        <patterns>
+            <pattern>ui/zoraxy/*</pattern>
+            <pattern>api/zoraxy/*</pattern>
+        </patterns>
+    </page-zoraxy-config>
+</acl>
