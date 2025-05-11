@@ -22,7 +22,7 @@ start() {
     # Capture the PID of the program
     PROGRAM_PID=$!
     # Wait for up to 3 seconds for the program to start
-    sleep 3
+    sleep 1
 
     # Check if the program is running
     if ps -p $PROGRAM_PID >/dev/null; then
@@ -66,7 +66,6 @@ restart() {
     # Then start the program again
     start
 
-    sleep 2
     return 0
 }
 
