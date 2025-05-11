@@ -11,7 +11,9 @@
         </enabled>
         <port type="IPPortField">
             <Required>N</Required>
-            <default>0.0.0.0:8000</default>
         </port>
+        <log type="TextField">
+            <required>N</required>
+        </log>
     </items>
 </model>

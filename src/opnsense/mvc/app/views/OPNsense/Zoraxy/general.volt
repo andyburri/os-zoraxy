@@ -10,19 +10,27 @@
     <div class="content-box" style="padding-bottom: 1.5em">
       {{ partial("layout_partials/base_form",['fields':generalForm,'id':'frm_general_settings'])}}
       <div class="col-md-12">
-        <hr />
+        <br />
         <button class="btn btn-primary" id="saveAct" type="button">
           <b>{{ lang._("Save") }}</b> <i id="saveAct_progress"></i>
-        </button>
-
-        <button class="btn btn-secondary" id="updateAct" type="button">
-          <b>{{ lang._("Update GeoIP Data") }}</b>
-          <i id="updateAct_progress"></i>
         </button>
       </div>
     </div>
   </div>
 </div>
+
+<section class="page-content-main">
+  <div class="content-box">
+    <div class="col-md-12">
+      <br />
+      <button class="btn btn-secondary" id="updateAct" type="button">
+        <b>{{ lang._("Update GeoIP Data") }}</b>
+        <i id="updateAct_progress"></i>
+      </button>
+      <br /><br />
+    </div>
+  </div>
+</section>
 
 <script>
   $(document).ready(function () {

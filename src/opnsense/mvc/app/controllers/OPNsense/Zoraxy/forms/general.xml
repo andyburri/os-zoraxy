@@ -11,4 +11,10 @@
         <type>text</type>
         <help>Address this service listens on. Defaults to 0.0.0.0:8000</help>
     </field>
+    <field>
+        <id>general.log</id>
+        <label>Log Directory</label>
+        <type>text</type>
+        <help>The directory where Zoraxy logs are stored.</help>
+    </field>
 </form>
