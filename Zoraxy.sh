@@ -15,6 +15,8 @@ start() {
         return 1
     fi
 
+    mkdir -p /tmp/zoraxy
+
     cd $WORK_DIR
 
     # Start the program in the background and redirect output to /dev/null
