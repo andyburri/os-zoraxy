@@ -35,7 +35,7 @@ uninstall() {
     echo "removing templates"
     ssh root@$OPNSENSE_IP "rm -r /usr/local/opnsense/service/templates/OPNsense/Zoraxy"
 
-    echo "plugin inc"
+    echo "removing plugin inc"
     ssh root@$OPNSENSE_IP "rm /usr/local/etc/inc/plugins.inc.d/zoraxy.inc"
 }
 
