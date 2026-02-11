@@ -25,6 +25,28 @@ class ServiceController extends ApiMutableServiceControllerBase
     {
         $backend = new Backend();
         $response = $backend->configdRun("zoraxy update_geoip");
-        return $response;
+        return array("response" => $response);
+    }
+
+    /**
+     * get zoraxy version
+     * @return array
+     */
+    public function versionAction()
+    {
+        $backend = new Backend();
+        $response = $backend->configdRun("zoraxy version");
+        return array("response" => trim($response));
+    }
+
+    /**
+     * update zoraxy binary from GitHub
+     * @return array
+     */
+    public function updateBinaryAction()
+    {
+        $backend = new Backend();
+        $response = $backend->configdRun("zoraxy update_binary");
+        return array("response" => $response);
     }
 }

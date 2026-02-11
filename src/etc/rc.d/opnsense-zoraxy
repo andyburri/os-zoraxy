@@ -1,0 +1,95 @@
+#!/bin/sh
+#
+# PROVIDE: opnsense-zoraxy
+# REQUIRE: SERVERS
+# KEYWORD: shutdown
+#
+
+. /etc/rc.subr
+
+name=zoraxy
+rcvar=zoraxy_enable
+
+load_rc_config opnsense-zoraxy
+
+: ${zoraxy_enable:="YES"}
+
+pidfile="/var/run/${name}.pid"
+command="/usr/local/sbin/${name}"
+zoraxy_workdir="/var/db/zoraxy"
+
+start_cmd=zoraxy_start
+stop_cmd=zoraxy_stop
+status_cmd=zoraxy_status
+
+zoraxy_start()
+{
+    if [ -f "${pidfile}" ]; then
+        echo "${name} is already running."
+        return 1
+    fi
+
+    mkdir -p "${zoraxy_workdir}"
+    cd "${zoraxy_workdir}"
+
+    # Build flags from zoraxy.conf if it exists
+    _flags=""
+    if [ -f "/usr/local/etc/zoraxy.conf" ]; then
+        _flags="$(cat /usr/local/etc/zoraxy.conf)"
+    fi
+
+    echo "Starting ${name}."
+    ${command} ${_flags} >/dev/null 2>&1 &
+    _pid=$!
+    sleep 1
+
+    if kill -0 ${_pid} 2>/dev/null; then
+        echo "${_pid}" > "${pidfile}"
+        echo "${name} started with PID ${_pid}."
+        return 0
+    else
+        echo "Failed to start ${name}."
+        return 1
+    fi
+}
+
+zoraxy_stop()
+{
+    if [ ! -f "${pidfile}" ]; then
+        echo "${name} is not running."
+        return 1
+    fi
+
+    _pid=$(cat "${pidfile}")
+    echo "Stopping ${name}."
+    kill "${_pid}" 2>/dev/null
+
+    if [ $? -eq 0 ]; then
+        rm -f "${pidfile}"
+        echo "${name} stopped."
+        return 0
+    else
+        echo "Failed to stop ${name}."
+        return 1
+    fi
+}
+
+zoraxy_status()
+{
+    if [ -f "${pidfile}" ]; then
+        _pid=$(cat "${pidfile}")
+        if kill -0 "${_pid}" 2>/dev/null; then
+            echo "${name} is running as pid ${_pid}."
+            return 0
+        else
+            echo "${name} pidfile exists but process is not running."
+            rm -f "${pidfile}"
+            return 1
+        fi
+    else
+        echo "${name} is not running."
+        return 1
+    fi
+}
+
+run_rc_command $1

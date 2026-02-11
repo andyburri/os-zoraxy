@@ -1,6 +1,5 @@
 {% if helpers.exists('OPNsense.zoraxy.general.enabled') and OPNsense.zoraxy.general.enabled == '1' %}
 zoraxy_enable="YES"
-zoraxy_flags="/usr/local/etc/zoraxy.conf"
 {% else %}
 zoraxy_enable="NO"
 {% endif %}

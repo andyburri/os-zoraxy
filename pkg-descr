@@ -1,0 +1,9 @@
+Zoraxy is a general purpose HTTP reverse proxy and forwarding tool.
+It provides a web-based management interface for configuring reverse
+proxy rules, TLS certificates, and access control.
+
+This plugin integrates Zoraxy into the OPNsense web GUI, allowing
+you to enable/disable the service and configure its listening port
+and log directory from the Services menu.
+
+WWW: https://github.com/tobychui/zoraxy

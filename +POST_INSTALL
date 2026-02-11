@@ -1,0 +1,44 @@
+#!/bin/sh
+
+ZORAXY_BIN="/usr/local/sbin/zoraxy"
+ZORAXY_WORKDIR="/var/db/zoraxy"
+GITHUB_API="https://api.github.com/repos/tobychui/zoraxy/releases/latest"
+ASSET_NAME="zoraxy_freebsd_amd64"
+
+# Create working directory
+mkdir -p "${ZORAXY_WORKDIR}"
+
+# Download latest Zoraxy binary if not already present or if updating
+echo ">>> Fetching latest Zoraxy release info from GitHub..."
+
+DOWNLOAD_URL=$(fetch -qo - "${GITHUB_API}" | \
+    /usr/local/bin/php -r '
+        $json = json_decode(file_get_contents("php://stdin"), true);
+        foreach ($json["assets"] as $asset) {
+            if ($asset["name"] === "'"${ASSET_NAME}"'") {
+                echo $asset["browser_download_url"];
+                break;
+            }
+        }
+    ')
+
+if [ -z "${DOWNLOAD_URL}" ]; then
+    echo ">>> ERROR: Could not find ${ASSET_NAME} in latest release."
+    echo ">>> Please download manually from https://github.com/tobychui/zoraxy/releases"
+    echo ">>> and place it at ${ZORAXY_BIN}"
+else
+    echo ">>> Downloading Zoraxy from ${DOWNLOAD_URL}..."
+    fetch -o "${ZORAXY_BIN}" "${DOWNLOAD_URL}"
+
+    if [ $? -eq 0 ]; then
+        chmod +x "${ZORAXY_BIN}"
+        echo ">>> Zoraxy binary installed at ${ZORAXY_BIN}"
+    else
+        echo ">>> ERROR: Failed to download Zoraxy binary."
+        echo ">>> Please download manually from ${DOWNLOAD_URL}"
+        echo ">>> and place it at ${ZORAXY_BIN}"
+    fi
+fi
+
+# Restart configd to pick up new actions
+service configd restart
