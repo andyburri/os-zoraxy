@@ -23,11 +23,37 @@
   <div class="content-box">
     <div class="col-md-12">
       <br />
-      <button class="btn btn-secondary" id="updateAct" type="button">
+      <table class="table table-condensed">
+        <tr>
+          <td style="width: 180px">
+            <button class="btn btn-default" id="versionAct" type="button">
+              <b>{{ lang._("Check Version") }}</b>
+              <i id="versionAct_progress"></i>
+            </button>
+          </td>
+          <td>
+            <span id="versionResult" class="text-muted">{{
+              lang._("Click to check installed version")
+            }}</span>
+          </td>
+        </tr>
+      </table>
+      <hr />
+      <button class="btn btn-default" id="updateAct" type="button">
         <b>{{ lang._("Update GeoIP Data") }}</b>
         <i id="updateAct_progress"></i>
       </button>
+      &nbsp;
+      <button class="btn btn-warning" id="updateBinaryAct" type="button">
+        <b>{{ lang._("Update Zoraxy Binary") }}</b>
+        <i id="updateBinaryAct_progress"></i>
+      </button>
       <br /><br />
+      <div
+        id="updateBinaryResult"
+        class="alert alert-info"
+        style="display: none"
+      ></div>
     </div>
   </div>
 </section>
@@ -42,6 +68,7 @@
 
     updateServiceControlUI("zoraxy");
 
+    // Save settings
     $("#saveAct").click(function () {
       saveFormToEndpoint(
         (url = "/api/zoraxy/general/set"),
@@ -54,20 +81,67 @@
             (callback = function (data, status) {
               updateServiceControlUI("zoraxy");
               $("#saveAct_progress").removeClass("fa fa-spinner fa-pulse");
-            })
+            }),
           );
-        })
+        }),
       );
     });
 
+    // Update GeoIP
     $("#updateAct").click(function () {
       $("#updateAct_progress").addClass("fa fa-spinner fa-pulse");
       ajaxCall(
         (url = "/api/zoraxy/service/update_geoip"),
-        (formid = "frm_general_settings"),
-        (callback_ok = function () {
+        (sendData = {}),
+        (callback = function (data, status) {
           $("#updateAct_progress").removeClass("fa fa-spinner fa-pulse");
-        })
+        }),
+      );
+    });
+
+    // Check version
+    $("#versionAct").click(function () {
+      $("#versionAct_progress").addClass("fa fa-spinner fa-pulse");
+      ajaxCall(
+        (url = "/api/zoraxy/service/version"),
+        (sendData = {}),
+        (callback = function (data, status) {
+          $("#versionAct_progress").removeClass("fa fa-spinner fa-pulse");
+          if (data && data.response) {
+            $("#versionResult")
+              .text(data.response)
+              .removeClass("text-muted")
+              .addClass("text-info");
+          } else {
+            $("#versionResult")
+              .text("Could not determine version")
+              .addClass("text-danger");
+          }
+        }),
+      );
+    });
+
+    // Update binary
+    $("#updateBinaryAct").click(function () {
+      if (
+        !confirm(
+          "This will download the latest Zoraxy binary from GitHub and restart the service. Continue?",
+        )
+      ) {
+        return;
+      }
+      $("#updateBinaryAct_progress").addClass("fa fa-spinner fa-pulse");
+      $("#updateBinaryResult").hide();
+      ajaxCall(
+        (url = "/api/zoraxy/service/update_binary"),
+        (sendData = {}),
+        (callback = function (data, status) {
+          $("#updateBinaryAct_progress").removeClass("fa fa-spinner fa-pulse");
+          if (data && data.response) {
+            $("#updateBinaryResult").text(data.response).show();
+          }
+          updateServiceControlUI("zoraxy");
+        }),
       );
     });
   });
