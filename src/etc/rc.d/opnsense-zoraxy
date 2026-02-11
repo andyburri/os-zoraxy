@@ -12,7 +12,7 @@ rcvar=zoraxy_enable
 
 load_rc_config opnsense-zoraxy
 
-: ${zoraxy_enable:="NO"}
+: ${zoraxy_enable:="YES"}
 
 pidfile="/var/run/${name}.pid"
 command="/usr/local/sbin/${name}"
