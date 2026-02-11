@@ -23,7 +23,7 @@ start() {
     $PROGRAM_CMD $PROGRAM_ARGS >/dev/null 2>&1 &
     # Capture the PID of the program
     PROGRAM_PID=$!
-    # Wait for up to 3 seconds for the program to start
+    # Wait a 1 second for the program to start
     sleep 1
 
     # Check if the program is running
