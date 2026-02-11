@@ -23,21 +23,12 @@
   <div class="content-box">
     <div class="col-md-12">
       <br />
-      <table class="table table-condensed">
-        <tr>
-          <td style="width: 180px">
-            <button class="btn btn-default" id="versionAct" type="button">
-              <b>{{ lang._("Check Version") }}</b>
-              <i id="versionAct_progress"></i>
-            </button>
-          </td>
-          <td>
-            <span id="versionResult" class="text-muted">{{
-              lang._("Click to check installed version")
-            }}</span>
-          </td>
-        </tr>
-      </table>
+      <p>
+        <strong>{{ lang._("Installed Version") }}:</strong>
+        <span id="versionResult" class="text-muted">{{
+          lang._("loading...")
+        }}</span>
+      </p>
       <hr />
       <button class="btn btn-default" id="updateAct" type="button">
         <b>{{ lang._("Update GeoIP Data") }}</b>
@@ -68,6 +59,20 @@
 
     updateServiceControlUI("zoraxy");
 
+    // Load current version on page load
+    ajaxCall(
+      (url = "/api/zoraxy/service/version"),
+      (sendData = {}),
+      (callback = function (data, status) {
+        if (data && data.response) {
+          $("#versionResult")
+            .text(data.response)
+            .removeClass("text-muted")
+            .addClass("text-info");
+        }
+      }),
+    );
+
     // Save settings
     $("#saveAct").click(function () {
       saveFormToEndpoint(
@@ -95,28 +100,6 @@
         (sendData = {}),
         (callback = function (data, status) {
           $("#updateAct_progress").removeClass("fa fa-spinner fa-pulse");
-        }),
-      );
-    });
-
-    // Check version
-    $("#versionAct").click(function () {
-      $("#versionAct_progress").addClass("fa fa-spinner fa-pulse");
-      ajaxCall(
-        (url = "/api/zoraxy/service/version"),
-        (sendData = {}),
-        (callback = function (data, status) {
-          $("#versionAct_progress").removeClass("fa fa-spinner fa-pulse");
-          if (data && data.response) {
-            $("#versionResult")
-              .text(data.response)
-              .removeClass("text-muted")
-              .addClass("text-info");
-          } else {
-            $("#versionResult")
-              .text("Could not determine version")
-              .addClass("text-danger");
-          }
         }),
       );
     });
